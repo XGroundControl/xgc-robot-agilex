@@ -86,12 +86,12 @@ jobs:
             distribution: bionic
             arch: amd64
             runner: ubuntu-24.04
-            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.1@sha256:08244a1fcb7a4bce4e47afae294143addec334412a0bd3d1136a4e306fb39656
+            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.3@sha256:947b08805e97b52dc4fcbd72659af70b3c2de17eb47400815d88bb1f90cbd8ab
           - name: arm64-bionic-melodic
             distribution: bionic
             arch: arm64
             runner: ubuntu-24.04-arm
-            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.1@sha256:08244a1fcb7a4bce4e47afae294143addec334412a0bd3d1136a4e306fb39656
+            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-ros-melodic:1.0.3@sha256:947b08805e97b52dc4fcbd72659af70b3c2de17eb47400815d88bb1f90cbd8ab
           - name: amd64-focal-noetic
             distribution: focal
             arch: amd64
@@ -153,12 +153,12 @@ jobs:
             distribution: bionic
             arch: amd64
             runner: ubuntu-24.04
-            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-full-melodic:1.0.1@sha256:837390ae5df7c98c7bbead516da9c88e9974bad72a8fc672237346bb0444c9cf
+            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-full-melodic:1.0.3@sha256:eb4e25b8ed38d0122e0c3a3201deeb277f5e9feb5ded01fe534eecdc4a337d25
           - name: arm64-bionic-melodic
             distribution: bionic
             arch: arm64
             runner: ubuntu-24.04-arm
-            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-full-melodic:1.0.1@sha256:837390ae5df7c98c7bbead516da9c88e9974bad72a8fc672237346bb0444c9cf
+            image: ghcr.io/xgc-team/xgc2-images/xgc2-build-bionic-full-melodic:1.0.3@sha256:eb4e25b8ed38d0122e0c3a3201deeb277f5e9feb5ded01fe534eecdc4a337d25
           - name: amd64-focal-noetic
             distribution: focal
             arch: amd64
