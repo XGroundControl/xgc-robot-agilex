@@ -1,0 +1,24 @@
+Scout Mini onboard packages
+
+The XGC Noncommercial Research and Education License in LICENSE applies
+to the XGC service integration (agilex_onboard_autostart), Scout status
+adapter (agilex_swarm_ros_bridge), xgc2_onboard_teleop, agilex_onboard_rviz,
+the HI226 serial_imu driver, XGC process definition and independent SDK
+test downloader. Copyright (c) 2026 XGC Team contributors.
+Other components retain their own terms. No third-party or prior grant
+is restricted by this notice.
+
+* Scout Base is adapted from WestonRobot and AgileX Robotics. Its
+  BSD 3-Clause text and attributions are in .xgc2/licenses/scout-base.copyright.
+* Weston Robot WRP I/O retains the Apache 2.0 text in
+  onboard/ros1/chassis/src/wrp_io/LICENSE. The package manifest has
+  been adjusted for this distribution. The Asio headers retain the
+  Boost Software License and copyright in include/asio/LICENSE_1_0.txt
+  and include/asio/COPYING in the same directory.
+* The UGV SDK retains its BSD 3-Clause terms in
+  onboard/ros1/chassis/src/ugv_sdk/LICENSE. The separate stopwatch.hpp
+  by sailormoon and Ruixiang Du is covered by LICENSES/Unlicense.txt.
+* The two RoboSense components in onboard/ros1/sensors/src/lidar/rslidar_sdk
+  retain their separate three-clause grants in LICENSE and
+  src/rs_driver/LICENSE there, including their attribution conditions.
+  This copy targets ROS 1 and the Helios 16. It omits example programs.
