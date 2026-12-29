@@ -1,0 +1,170 @@
+schema: xgc2.product.v1
+id: xgc-agilex-onboard-ros1
+name: AgileX Onboard ROS1
+version: 0.2.0-41
+kind: ros1-apt
+summary: Scout Mini chassis, ROS bridge and startup services for Ubuntu 18.04 and 20.04.
+  IMU, lidar, RViz and teleoperation are optional.
+groups:
+- robotics
+- agilex
+- onboard
+ros:
+  distro: melodic,noetic
+  workspace: onboard/ros1
+  packages:
+  - wrp_io
+  - ugv_sdk
+  - scout_base
+  - agilex_swarm_ros_bridge
+  - agilex_onboard_autostart
+  - xgc2_onboard_teleop
+  - serial_imu
+  - rslidar_sdk
+  - agilex_onboard_rviz
+apt:
+  distribution: bionic,focal
+  install:
+  - ros-melodic-xgc-agilex
+  - ros-noetic-xgc-agilex
+  package_distributions:
+    ros-melodic-xgc-agilex:
+    - bionic
+    ros-melodic-xgc-agilex-chassis:
+    - bionic
+    ros-melodic-xgc-agilex-wrp-io:
+    - bionic
+    ros-melodic-xgc-agilex-ugv-sdk:
+    - bionic
+    ros-melodic-xgc-agilex-scout-base:
+    - bionic
+    ros-melodic-xgc-agilex-swarm-ros-bridge:
+    - bionic
+    ros-melodic-xgc-agilex-onboard-autostart:
+    - bionic
+    ros-melodic-xgc-agilex-onboard-teleop:
+    - bionic
+    ros-melodic-xgc-agilex-serial-imu:
+    - bionic
+    ros-melodic-xgc-agilex-rslidar-sdk:
+    - bionic
+    ros-melodic-xgc-agilex-onboard-rviz:
+    - bionic
+    ros-noetic-xgc-agilex:
+    - focal
+    ros-noetic-xgc-agilex-chassis:
+    - focal
+    ros-noetic-xgc-agilex-wrp-io:
+    - focal
+    ros-noetic-xgc-agilex-ugv-sdk:
+    - focal
+    ros-noetic-xgc-agilex-scout-base:
+    - focal
+    ros-noetic-xgc-agilex-swarm-ros-bridge:
+    - focal
+    ros-noetic-xgc-agilex-onboard-autostart:
+    - focal
+    ros-noetic-xgc-agilex-onboard-teleop:
+    - focal
+    ros-noetic-xgc-agilex-serial-imu:
+    - focal
+    ros-noetic-xgc-agilex-rslidar-sdk:
+    - focal
+    ros-noetic-xgc-agilex-onboard-rviz:
+    - focal
+  packages:
+  - ros-melodic-xgc-agilex
+  - ros-melodic-xgc-agilex-chassis
+  - ros-melodic-xgc-agilex-wrp-io
+  - ros-melodic-xgc-agilex-ugv-sdk
+  - ros-melodic-xgc-agilex-scout-base
+  - ros-melodic-xgc-agilex-swarm-ros-bridge
+  - ros-melodic-xgc-agilex-onboard-autostart
+  - ros-melodic-xgc-agilex-onboard-teleop
+  - ros-melodic-xgc-agilex-serial-imu
+  - ros-melodic-xgc-agilex-rslidar-sdk
+  - ros-melodic-xgc-agilex-onboard-rviz
+  - ros-noetic-xgc-agilex
+  - ros-noetic-xgc-agilex-chassis
+  - ros-noetic-xgc-agilex-wrp-io
+  - ros-noetic-xgc-agilex-ugv-sdk
+  - ros-noetic-xgc-agilex-scout-base
+  - ros-noetic-xgc-agilex-swarm-ros-bridge
+  - ros-noetic-xgc-agilex-onboard-autostart
+  - ros-noetic-xgc-agilex-onboard-teleop
+  - ros-noetic-xgc-agilex-serial-imu
+  - ros-noetic-xgc-agilex-rslidar-sdk
+  - ros-noetic-xgc-agilex-onboard-rviz
+  depends:
+  - libxgc-chassis-hold2 (>= 0.2.0)
+  - ros-melodic-scout-msgs
+  - ros-noetic-scout-msgs
+  - ros-melodic-xgc-scout-description
+  - ros-noetic-xgc-scout-description
+  - ros-melodic-swarm-ros-bridge
+  - ros-noetic-swarm-ros-bridge
+  - ros-melodic-geometry-msgs
+  - ros-melodic-joint-state-publisher
+  - ros-melodic-message-runtime
+  - ros-melodic-nav-msgs
+  - ros-melodic-robot-state-publisher
+  - ros-melodic-roscpp
+  - ros-melodic-roslaunch
+  - ros-melodic-rospy
+  - ros-melodic-sensor-msgs
+  - ros-melodic-std-msgs
+  - ros-melodic-tf
+  - ros-melodic-tf2
+  - ros-melodic-tf2-ros
+  - ros-melodic-topic-tools
+  - iproute2
+  - systemd
+  - udev
+  recommends:
+  - ros-melodic-vrpn-client-ros
+  - ros-noetic-vrpn-client-ros
+  - ros-melodic-xgc-camera-driver (>= 0.4.0-1)
+  - ros-noetic-xgc-camera-driver (>= 0.4.0-1)
+  - xgc-media-edge (>= 0.7.0-1~bionic)
+  - xgc-media-edge (>= 0.7.0-1~focal)
+  - gstreamer1.0-tools
+  - gstreamer1.0-plugins-good
+  - gstreamer1.0-plugins-ugly
+vehicle:
+  os: ubuntu-18.04
+  ros_distro: melodic
+  arch: arm64
+usage:
+  install: |
+    sudo apt update
+    sudo apt install "ros-$ROS_DISTRO-xgc-agilex"
+  smoke_test: |
+    rospack find scout_msgs
+    rospack find scout_base
+    roslaunch --files agilex_onboard_autostart chassis.launch robot_id:=launch-validation
+    test -f "$(rospack find scout_description)/urdf/scout_visual.urdf"
+    rospack find swarm_ros_bridge
+    rospack find agilex_swarm_ros_bridge
+ownership:
+  paths:
+  - /usr/share/xgc2/process-definitions/agilex-mocap-ros1.json
+  - /opt/ros/melodic/share/agilex_onboard_autostart/launch/mocap.launch
+  - /opt/ros/noetic/share/agilex_onboard_autostart/launch/mocap.launch
+release:
+  apt_versions:
+    bionic: 0.2.0-41
+    focal: 0.2.0-41
+  dependency_policy:
+    xgc-camera-ros1: optional
+    xgc-chassis-hold: verify
+    xgc-media-edge: optional
+    xgc-ros-melodic-scout-description: verify
+    xgc-ros-msgs: rebuild
+    xgc-ros-noetic-scout-description: verify
+    xgc-swarm-ros-bridge: verify
+  ci_workflow: ci.yml
+  ref: main
+  repository: XGroundControl/xgc-robot-agilex
+  requires:
+  - xgc-chassis-hold
+  workflow: release.yml

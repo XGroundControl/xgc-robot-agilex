@@ -1,0 +1,179 @@
+{
+  "schema": "xgc.interfaces.v1",
+  "owner": "xgc-agilex-onboard-ros1",
+  "provides": [],
+  "consumes": [
+    {
+      "id": "chassis.headers",
+      "major": 1,
+      "owner": "xgc-chassis-hold",
+      "minimum": "libxgc-chassis-hold-dev",
+      "phases": [
+        "build"
+      ],
+      "surface": "headers",
+      "install": "none",
+      "release": "verify",
+      "callsite": "onboard/ros1/chassis/src/scout_base/include/scout_base/scout_messenger.hpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh",
+      "producer_output": "libxgc-chassis-hold-dev",
+      "ci_input": true,
+      "requires": true
+    },
+    {
+      "id": "chassis.shared",
+      "major": 1,
+      "owner": "xgc-chassis-hold",
+      "minimum": "libxgc-chassis-hold2",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "abi",
+      "install": "required",
+      "release": "verify",
+      "callsite": "onboard/ros1/chassis/src/scout_base/include/scout_base/scout_messenger.hpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "ros1.scout.melodic",
+      "major": 1,
+      "owner": "xgc-ros-msgs",
+      "minimum": "ros-melodic-scout-msgs",
+      "phases": [
+        "build",
+        "schema"
+      ],
+      "surface": "schema",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "onboard/ros1/chassis/src/scout_base/include/scout_base/scout_messenger.hpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh",
+      "producer_output": "ros-melodic-scout-msgs",
+      "ci_input": true,
+      "requires": false
+    },
+    {
+      "id": "robot.scout.melodic",
+      "major": 1,
+      "owner": "xgc-ros-melodic-scout-description",
+      "minimum": "ros-melodic-xgc-scout-description",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "onboard/ros1/autostart/src/agilex_onboard_autostart/launch/chassis.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "ros1.camera-launch.melodic",
+      "major": 1,
+      "owner": "xgc-camera-ros1",
+      "minimum": "ros-melodic-xgc-camera-driver",
+      "phases": [
+        "launch",
+        "optional"
+      ],
+      "surface": "process",
+      "install": "optional",
+      "release": "none",
+      "callsite": "onboard/ros1/autostart/src/agilex_onboard_autostart/launch/camera.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "ros1.swarm-bridge.melodic",
+      "major": 1,
+      "owner": "xgc-swarm-ros-bridge",
+      "minimum": "ros-melodic-swarm-ros-bridge",
+      "phases": [
+        "runtime",
+        "launch"
+      ],
+      "surface": "process",
+      "install": "required",
+      "release": "verify",
+      "callsite": "onboard/ros1/autostart/src/agilex_onboard_autostart/launch/swarm.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh",
+      "runtime_proof": "onboard/ros1/autostart/src/agilex_onboard_autostart/package.xml"
+    },
+    {
+      "id": "ros1.scout.noetic",
+      "major": 1,
+      "owner": "xgc-ros-msgs",
+      "minimum": "ros-noetic-scout-msgs",
+      "phases": [
+        "build",
+        "schema"
+      ],
+      "surface": "schema",
+      "install": "none",
+      "release": "rebuild",
+      "callsite": "onboard/ros1/chassis/src/scout_base/include/scout_base/scout_messenger.hpp",
+      "test": ".xgc2/scripts/check_installed_packages.sh",
+      "producer_output": "ros-noetic-scout-msgs",
+      "ci_input": true,
+      "requires": false
+    },
+    {
+      "id": "robot.scout.noetic",
+      "major": 1,
+      "owner": "xgc-ros-noetic-scout-description",
+      "minimum": "ros-noetic-xgc-scout-description",
+      "phases": [
+        "runtime"
+      ],
+      "surface": "resource",
+      "install": "required",
+      "release": "verify",
+      "callsite": "onboard/ros1/autostart/src/agilex_onboard_autostart/launch/chassis.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "ros1.camera-launch.noetic",
+      "major": 1,
+      "owner": "xgc-camera-ros1",
+      "minimum": "ros-noetic-xgc-camera-driver",
+      "phases": [
+        "launch",
+        "optional"
+      ],
+      "surface": "process",
+      "install": "optional",
+      "release": "none",
+      "callsite": "onboard/ros1/autostart/src/agilex_onboard_autostart/launch/camera.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    },
+    {
+      "id": "ros1.swarm-bridge.noetic",
+      "major": 1,
+      "owner": "xgc-swarm-ros-bridge",
+      "minimum": "ros-noetic-swarm-ros-bridge",
+      "phases": [
+        "runtime",
+        "launch"
+      ],
+      "surface": "process",
+      "install": "required",
+      "release": "verify",
+      "callsite": "onboard/ros1/autostart/src/agilex_onboard_autostart/launch/swarm.launch",
+      "test": ".xgc2/scripts/check_installed_packages.sh",
+      "runtime_proof": "onboard/ros1/autostart/src/agilex_onboard_autostart/package.xml"
+    },
+    {
+      "id": "media-edge.capture",
+      "major": 1,
+      "owner": "xgc-media-edge",
+      "minimum": "xgc-media-edge",
+      "phases": [
+        "launch",
+        "optional"
+      ],
+      "surface": "process",
+      "install": "optional",
+      "release": "none",
+      "callsite": "onboard/ros1/autostart/src/agilex_onboard_autostart/scripts/start-media-edge",
+      "test": ".xgc2/scripts/check_installed_packages.sh"
+    }
+  ]
+}

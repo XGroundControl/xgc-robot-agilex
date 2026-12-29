@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>xgc2_onboard_teleop</name>
+  <version>0.1.0</version>
+  <description>Onboard camera viewer and remote controller.</description>
+  <maintainer email="apt@xgroundcontrol.com">XGroundControl Maintainers</maintainer>
+  <license>LicenseRef-XGC-NonCommercial-1.0</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>roslaunch</exec_depend>
+  <exec_depend>rospy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+</package>

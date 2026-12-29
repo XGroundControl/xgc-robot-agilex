@@ -1,0 +1,20 @@
+<launch>
+  <!-- UGV: VRPN client only. Do not relay onto /pose, /ugv/pose, or vision_pose. -->
+  <arg name="server" default="127.0.0.1" />
+  <arg name="port" default="3883" />
+  <arg name="tracker" default="pose_0" />
+
+  <node pkg="vrpn_client_ros" type="vrpn_client_node" name="vrpn_client_node" required="true"
+        output="screen">
+    <rosparam subst_value="true">
+      server: $(arg server)
+      port: $(arg port)
+      update_frequency: 100.0
+      frame_id: world
+      use_server_time: false
+      broadcast_tf: false
+      refresh_tracker_frequency: 0.0
+      trackers: ["$(arg tracker)"]
+    </rosparam>
+  </node>
+</launch>
